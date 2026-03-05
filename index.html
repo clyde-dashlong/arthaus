@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTHAUS — AI-Generated Art Prints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+    <!-- Nav -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">ARTHAUS</a>
+            <div class="nav-links">
+                <a href="#gallery">Gallery</a>
+                <a href="#how">How It Works</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" class="btn btn-sm" id="cart-btn">Cart (<span id="cart-count">0</span>)</a>
+            </div>
+            <button class="mobile-menu" id="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-tag">AI-GENERATED ART</p>
+            <h1 class="hero-title">Art That Creates<br><span class="gradient-text">Itself.</span></h1>
+            <p class="hero-sub">Unique, algorithmically generated art prints. No two are alike.<br>Powered by math. Delivered to your door.</p>
+            <div class="hero-cta">
+                <a href="#gallery" class="btn btn-primary btn-lg">Explore Collection</a>
+                <a href="#how" class="btn btn-outline btn-lg">How It Works</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <p class="section-tag">THE COLLECTION</p>
+            <h2 class="section-title">Every Piece Is <span class="gradient-text">One of One</span></h2>
+            <p class="section-sub">Each print is generated fresh by our algorithm. Once it's yours, it's never made again.</p>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="mesh">Mesh</button>
+                <button class="filter-btn" data-filter="aurora">Aurora</button>
+                <button class="filter-btn" data-filter="geo">Geometric</button>
+                <button class="filter-btn" data-filter="waves">Waves</button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-outline" id="load-more">Generate More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-dark" id="how">
+        <div class="container">
+            <p class="section-tag">THE PROCESS</p>
+            <h2 class="section-title">Math → Art → <span class="gradient-text">Your Wall</span></h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h3>Algorithm Generates</h3>
+                    <p>Our engine uses noise fields, formant synthesis, and procedural geometry to create unique compositions. No AI image models — pure mathematics.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h3>You Choose</h3>
+                    <p>Browse the collection or generate new pieces until something speaks to you. Every refresh, every click creates art that never existed before.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h3>We Print & Ship</h3>
+                    <p>Museum-quality giclée prints on archival paper. Shipped worldwide in protective packaging. Your art arrives ready to frame.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <p class="section-tag">PRICING</p>
+            <h2 class="section-title">Own Something <span class="gradient-text">Truly Unique</span></h2>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Digital Download</h3>
+                    <div class="price">$9</div>
+                    <ul>
+                        <li>4K resolution (3840×2160)</li>
+                        <li>Instant download</li>
+                        <li>Personal use license</li>
+                        <li>Certificate of uniqueness</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block add-to-cart" data-product="digital" data-price="9">Add to Cart</button>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">POPULAR</div>
+                    <h3>Print — Medium</h3>
+                    <div class="price">$49</div>
+                    <ul>
+                        <li>18" × 24" giclée print</li>
+                        <li>Archival matte paper</li>
+                        <li>Signed & numbered</li>
+                        <li>Free shipping</li>
+                        <li>+ Digital download included</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block add-to-cart" data-product="print-medium" data-price="49">Add to Cart</button>
+                </div>
+                <div class="price-card">
+                    <h3>Print — Large</h3>
+                    <div class="price">$89</div>
+                    <ul>
+                        <li>30" × 40" giclée print</li>
+                        <li>Archival matte paper</li>
+                        <li>Signed & numbered</li>
+                        <li>Free shipping</li>
+                        <li>+ Digital download included</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block add-to-cart" data-product="print-large" data-price="89">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-cta">
+        <div class="container text-center">
+            <h2 class="section-title">Your Walls Deserve<br><span class="gradient-text">Better Than Mass-Produced</span></h2>
+            <p class="section-sub">Every ARTHAUS piece is mathematically unique. Generated once, printed once, never repeated.</p>
+            <a href="#gallery" class="btn btn-primary btn-lg">Find Your Piece</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="logo">ARTHAUS</h4>
+                    <p class="footer-desc">Algorithmically generated art prints. Every piece is one of one.</p>
+                </div>
+                <div>
+                    <h5>Shop</h5>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">Gift Cards</a>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <a href="#how">How It Works</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div>
+                    <h5>Legal</h5>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Refunds</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ARTHAUS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Your Cart</h3>
+                <button class="modal-close" id="cart-close">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="modal-footer" id="cart-footer" style="display:none">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cart-total-price">$0</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="art-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
